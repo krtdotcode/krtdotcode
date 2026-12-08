@@ -18,7 +18,7 @@ studio/
 │   ├── figure.py     the live pixel figure (9 s seamless loop), drawn in assets/avatar/figure.txt
 │   └── lights.py     "city lights" motion for the contribution grid
 ├── plates/           one module per section: hero, buttons, experience, research, achievements, stack, activity
-├── assets/           fonts (OFL), brand logos, Simple Icons, pixel-icons.json, figure bitmap + profile picture
+├── assets/           fonts (OFL), brand logos, Simple Icons, pixel-icons.json, figure bitmap
 └── tools/pixelize.py regenerates assets/pixel-icons.json (needs Chrome)
 ```
 
@@ -57,13 +57,11 @@ so the daily rebuild never adds commits to `main` — the README's image URLs st
 them change. The only commit CI ever makes on `main` is a `README.md` refresh when `studio/` changes what it
 lists. Scheduled runs also re-enable the workflow so GitHub doesn't pause it after 60 days of inactivity.
 
-## Avatar
+## Profile picture
 
-`assets/avatar/avatar.png` is the 920×920 GitHub profile picture (avatars can't animate). For a still of the
-README figure in the same format, run `figure.avatar_png(path)` from `kit/figure.py`. Upload either at
-github.com/settings/profile.
+GitHub avatars can't animate, so the profile picture is a still of the README figure. After editing `figure.txt`,
+export a fresh one (920×920, light theme) from `studio/` and upload it at github.com/settings/profile:
 
-## Credits
-
-Departure Mono (Helena Zhang) and JetBrains Mono (JetBrains), both SIL OFL 1.1 — see `assets/fonts/`.
-Brand icons from [Simple Icons](https://simpleicons.org) (CC0); logos belong to their respective owners.
+```sh
+python -c "from kit import figure; figure.avatar_png('avatar.png')"
+```

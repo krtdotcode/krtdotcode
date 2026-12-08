@@ -13,6 +13,7 @@ import os
 
 from PIL import Image, ImageDraw
 
+from . import theme as T
 from .svg import num
 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
@@ -85,12 +86,15 @@ def draw(cv, x, y, cell):
     return CSS
 
 
-def avatar_png(path, grid=92, cell=10, bg=(13, 17, 23), ink=(230, 237, 243), acc=(61, 214, 140)):
-    """Still image of the figure for a profile picture: integer-scaled, circle-safe, accent on '>_' and '</>'."""
+def avatar_png(path, theme="light", grid=92, cell=10):
+    """Still image of the figure for a profile picture, in a theme's colours: 920x920, integer-scaled, circle-safe."""
+    t = T.THEMES[theme]
+    rgb = lambda h: tuple(int(h[k:k + 2], 16) for k in (1, 3, 5))
+    bg, ink, acc = rgb(t["canvas"]), rgb(t["ink"]), rgb(t["accent"])
     im = Image.new("RGB", (grid * cell, grid * cell), bg)
     d = ImageDraw.Draw(im)
     ox, oy = (grid - W) // 2, (grid - H) // 2 + 1
     for i, j, r in PIX:
         X, Y = (i + ox) * cell, (j + oy) * cell
         d.rectangle((X, Y, X + cell - 1, Y + cell - 1), fill=acc if r in ACCENT else ink)
-    im.save(path)
+    im.save(path, optimize=True)
