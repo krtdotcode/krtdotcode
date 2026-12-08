@@ -95,7 +95,7 @@ RESEARCH = {
 # kind: "hi" = highlight (accent), "cp" = representation (muted), "" = regular
 ACHIEVEMENTS = [
     ("hackathons", [
-        ("2026", "Top Finalist", "hi", "Hack4AProgress 2026", "DOST CALABARZON · DICT IV-A"),
+        ("2026", "Top Finalist", "hi", "Hack4AProgress 2026", "DOST CALABARZON · DICT Region IV-A"),
         ("2026", "8th of 70+", "", "SIKAPTala 2026 Hackathon", "DLSU — Dasmariñas"),
         ("2026", "Global Participant", "", "Web Data Unlocked Hackathon", "lablab.ai × Bright Data"),
     ]),

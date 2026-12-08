@@ -1,14 +1,14 @@
-"""Plate 1 — banner (pixel wordmark + status), dither strip, and the 01 · whoami pane with the live cat."""
+"""Plate 1 — banner (pixel wordmark + status), dither strip, and the 01 · whoami pane with the live figure."""
 from content import PROFILE
-from kit import cat, pixel
+from kit import figure, pixel
 from kit import theme as T
 from kit.svg import St, rich, width
 
 from .common import Pane, shift
 
 WM_CELL = {"desktop": 10, "medium": 9, "compact": 7}
-CAT_CELL = {"desktop": 4, "medium": 3, "compact": 4}
-CAT_GAP = {"desktop": 34, "medium": 28}
+FIG_CELL = {"desktop": 4, "medium": 3, "compact": 4}
+FIG_GAP = {"desktop": 34, "medium": 28}
 DT_COL = {"desktop": 100, "medium": 84, "compact": 88}
 
 
@@ -39,14 +39,14 @@ def render(cv, vp, ctx):
 
     # ---- 01 · whoami ----
     pane = Pane(cv, vp, y)
-    cc = CAT_CELL[vp]
-    cw, ch = cat.size(cc)
+    cc = FIG_CELL[vp]
+    cw, ch = figure.size(cc)
     if compact:
-        cat_css = cat.draw(cv, pane.x + (pane.w - cw) / 2, pane.y, cc)
+        fig_css = figure.draw(cv, pane.x + (pane.w - cw) / 2, pane.y, cc)
         ix, iw, iy = pane.x, pane.w, pane.y + ch + 22
     else:
-        ix = pane.x + cw + CAT_GAP[vp]
-        iw, iy = pane.w - cw - CAT_GAP[vp], pane.y
+        ix = pane.x + cw + FIG_GAP[vp]
+        iw, iy = pane.w - cw - FIG_GAP[vp], pane.y
     m = cv.mark()
     ib = info(cv, vp, ix, iy, iw)
     if compact:
@@ -55,7 +55,7 @@ def render(cv, vp, ctx):
         ih, top = ib - iy, pane.y
         row_h = max(ih, ch)
         shift(cv, m, 0, (row_h - ih) / 2)
-        cat_css = cat.draw(cv, pane.x, top + (row_h - ch) / 2, cc)
+        fig_css = figure.draw(cv, pane.x, top + (row_h - ch) / 2, cc)
         row_bottom = top + row_h
 
     # about.txt
@@ -69,7 +69,7 @@ def render(cv, vp, ctx):
     body = St("jb", size, "muted")
     y += cv.para(pane.x, y, min(740, pane.w), rich(PROFILE["about"], body, St("jb5", size, "ink")), lh)
     bottom = pane.close(y, "01", "whoami", f"~/{PROFILE['handle']}")
-    return bottom + 4, cat_css
+    return bottom + 4, fig_css
 
 
 def info(cv, vp, x, y, w):

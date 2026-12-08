@@ -15,10 +15,10 @@ studio/
 │   ├── theme.py      colour tokens, plate widths, pane spacing
 │   ├── pixel.py      krt.code wordmark, dither strips, pixel icons, QR
 │   ├── assets.py     logos (raster + vector) and stack icons
-│   ├── cat.py        the live pixel cat (9 s seamless loop)
+│   ├── figure.py     the live pixel figure (9 s seamless loop), drawn in assets/avatar/figure.txt
 │   └── lights.py     "city lights" motion for the contribution grid
 ├── plates/           one module per section: hero, buttons, experience, research, achievements, stack, activity
-├── assets/           fonts (OFL), brand logos, Simple Icons, pixel-icons.json, avatar bitmap + still avatar
+├── assets/           fonts (OFL), brand logos, Simple Icons, pixel-icons.json, figure bitmap + profile picture
 └── tools/pixelize.py regenerates assets/pixel-icons.json (needs Chrome)
 ```
 
@@ -43,7 +43,7 @@ republishes within a minute or two (`raw.githubusercontent.com` caches images fo
   hides the copy that doesn't match the viewer's GitHub theme (including "sync with system").
 - **Text** — fonts are subset per plate and embedded, and every line is positioned by `kit/svg.py` from the real
   glyph advances, so the plates render identically everywhere.
-- **Motion** — the cat, the cursor and the contribution "city lights" are CSS keyframes inside the SVGs. They
+- **Motion** — the figure, the cursor and the contribution "city lights" are CSS keyframes inside the SVGs. They
   are already mid-loop at load, loop seamlessly, and stop under `prefers-reduced-motion`.
 - **Data** — `data.py` reads the public contributions calendar and checks that the daily counts add up to the
   header total before using it. If GitHub can't be read, the build reuses the last published `data.json`; if
@@ -59,8 +59,9 @@ lists. Scheduled runs also re-enable the workflow so GitHub doesn't pause it aft
 
 ## Avatar
 
-`assets/avatar/avatar.png` is a 920×920 still of the pixel cat for the GitHub profile picture (GitHub avatars
-can't animate; the live cat is in the README). Upload it at github.com/settings/profile.
+`assets/avatar/avatar.png` is the 920×920 GitHub profile picture (avatars can't animate). For a still of the
+README figure in the same format, run `figure.avatar_png(path)` from `kit/figure.py`. Upload either at
+github.com/settings/profile.
 
 ## Credits
 
