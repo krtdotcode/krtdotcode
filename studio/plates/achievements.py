@@ -1,4 +1,4 @@
-"""Plate 4 — 04 · achievements: a year / placement / event ledger, grouped by kind."""
+"""Plate 4 — 04 · achievements: a date / placement-or-role / event ledger, grouped by kind, newest first."""
 from content import ACHIEVEMENTS
 from kit.svg import St, baseline
 
@@ -10,7 +10,8 @@ EVENT = St("jb5", 13, "ink")
 ORG = St("dm", 11, "faint")
 HEAD = St("dm", 11, "faint", .55)
 CMT = St("jbi", 12, "faint")
-COLS = {"desktop": (52, 200), "medium": (52, 170)}
+COLS = {"desktop": (60, 200), "medium": (60, 170)}   # date column fits "SEP 2026"
+MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 LH = {"y": 11, "p": 16.5 * 1.1, "e": 13 * 1.45, "o": 11 * 1.4}
 
 
@@ -23,7 +24,7 @@ def render(cv, vp, ctx):
         cy, cp = COLS[vp]
         px, ex = x + cy + 16, x + cy + 16 + cp + 16
         ew = x + w - ex
-        for s, cx in (("year", x), ("placement", px), ("event", ex)):
+        for s, cx in (("date", x), ("placement / role", px), ("event", ex)):
             cv.text(cx, y, s.upper(), HEAD, 11)
         y += 11 + 10
         cv.hline(x, y, w, "line")
@@ -32,7 +33,8 @@ def render(cv, vp, ctx):
         y += 16
         cv.text(x, y, f"# {group}", CMT, 12)
         y += 12 + 6
-        for i, (year, place, kind, event, org) in enumerate(items):
+        for i, (date, place, kind, event, org) in enumerate(items):
+            when = f"{MONTHS[int(date[5:7]) - 1]} {date[:4]}"
             if i:
                 cv.hline(x, y, w, "soft", dash=True)
                 y += 1
@@ -40,7 +42,7 @@ def render(cv, vp, ctx):
             est = EVENT(color="muted" if kind == "cp" else "ink")
             y += 12
             if compact:
-                cv.text(x, y, year, YEAR, LH["y"])
+                cv.text(x, y, when, YEAR, LH["y"])
                 y += LH["y"] + 6
                 cv.text(x, y, place, pst, LH["p"])
                 y += LH["p"] + 6
@@ -50,7 +52,7 @@ def render(cv, vp, ctx):
                 # baseline-align the three columns on their first line
                 bs = {"y": baseline(YEAR, LH["y"]), "p": baseline(PLACE, LH["p"]), "e": baseline(EVENT, LH["e"])}
                 B = max(bs.values())
-                cv.text(x, y + B - bs["y"], year, YEAR, LH["y"])
+                cv.text(x, y + B - bs["y"], when, YEAR, LH["y"])
                 ph = cv.para(px, y + B - bs["p"], cy_place(vp), [(place, pst)], LH["p"])
                 ey = y + B - bs["e"]
                 ey += cv.para(ex, ey, ew, [(event, est)], LH["e"])
@@ -58,7 +60,7 @@ def render(cv, vp, ctx):
                 y = max(ey, y + B - bs["p"] + ph)
             y += 12
     n = len(rows)
-    years = sorted(r[0] for r in rows)
+    years = sorted(r[0][:4] for r in rows)
     return pane.close(y, "04", "achievements", f"[{n}] {years[0]} — {years[-1]}") + 12
 
 

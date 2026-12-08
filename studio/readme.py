@@ -31,7 +31,8 @@ PLATES = [
                  "Document Authentication — BS Computer Science thesis, University of Cabuyao. Pipeline: YOLOv8, "
                  "Pix2Pix GAN, Siamese Capsule Network, IPFS + Ethereum, QR certificate."),
     ("achievements", "Achievements, 2023–2026: Top Finalist at Hack4AProgress 2026, Champion of the ACSS × Lucky Me! "
-                     "Competitive Programming contest, and more hackathon and programming-competition placements."),
+                     "Competitive Programming contest, more hackathon and programming-competition placements, and "
+                     "speaking and mentoring: mentor at SUI Code Camp 2026, webinar speaker and student tutor."),
     ("stack", "Stack: Python, NumPy, Pandas, scikit-learn, TensorFlow, PyTorch, Jupyter, Google Colab."),
     ("activity", "GitHub activity — total contributions, active days, public repositories and the past year's "
                  "contribution calendar, refreshed daily."),

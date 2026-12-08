@@ -92,20 +92,27 @@ RESEARCH = {
     "team": ["k. j. cayaga", "e. j. escuzar", "c. platon", "r. l. sevilla"],
 }
 
+# (date "YYYY-MM", placement or role, kind, event, organizer); newest first within each group.
 # kind: "hi" = highlight (accent), "cp" = representation (muted), "" = regular
 ACHIEVEMENTS = [
     ("hackathons", [
-        ("2026", "Top Finalist", "hi", "Hack4AProgress 2026", "DOST CALABARZON · DICT Region IV-A"),
-        ("2026", "8th of 70+", "", "SIKAPTala 2026 Hackathon", "DLSU — Dasmariñas"),
-        ("2026", "Global Participant", "", "Web Data Unlocked Hackathon", "lablab.ai × Bright Data"),
+        ("2026-09", "Top Finalist", "hi", "Hack4AProgress 2026", "DOST CALABARZON · DICT Region IV-A"),
+        ("2026-05", "8th of 70+", "", "SIKAPTala 2026 Hackathon", "DLSU — Dasmariñas"),
+        ("2026-05", "Global Participant", "", "Web Data Unlocked Hackathon", "lablab.ai × Bright Data"),
     ]),
     ("competitive programming", [
-        ("2026", "Champion", "hi", "ACSS × Lucky Me! Competitive Programming", "Association of CS Students · PNC"),
-        ("2025", "6th Place", "", "CodeChum National Programming Challenge 2025", "CodeChum · Season 2"),
-        ("2024", "2nd Place", "", "ACSS Code Battle: Anti-Hackathon Programming Competition", "Association of CS Students · PNC"),
-        ("2023", "3rd Place", "", "FWDP 5th Community Day: Coding Challenge", "Filipino Web Development Peers"),
-        ("2025", "PNC Representative", "cp", "National IT Skills Competition — Python", "ISITE"),
-        ("2024", "PNC Representative", "cp", "13th IT Skills Olympics — Python", "University of Makati"),
+        ("2026-02", "Champion", "hi", "ACSS × Lucky Me! Competitive\u00a0Programming", "Association of CS Students · PNC"),
+        ("2025-12", "6th Place", "", "CodeChum National Programming Challenge\u00a02025", "CodeChum · Season 2"),
+        ("2025-03", "PNC Representative", "cp", "National IT Skills Competition\u00a0—\u00a0Python", "ISITE"),
+        ("2024-11", "PNC Representative", "cp", "13th IT Skills Olympics\u00a0—\u00a0Python", "University of Makati"),
+        ("2024-03", "2nd Place", "", "ACSS Code Battle: Anti-Hackathon Programming Competition", "Association of CS Students · PNC"),
+        ("2023-12", "1st Place", "", "CodeChum Computer Programming\u00a0(1CS-A)", "PNC · 1st year · 60+ students"),
+        ("2023-09", "3rd Place", "", "FWDP 5th Community Day: Coding\u00a0Challenge", "Filipino Web Development Peers"),
+    ]),
+    ("speaking & mentoring", [
+        ("2026-05", "Mentor", "", "SUI Code Camp 2026: Level\u00a0Up\u00a0Tech, Level\u00a0Up\u00a0You", "DEVCON Laguna × SUI"),
+        ("2025-05", "Webinar Speaker", "", "Python Introduction with\u00a0Microcontrollers", "DEVCON Laguna"),
+        ("2025-04", "Student Tutor", "", "ACSS Java Coding Camp 2025", "Association of CS Students · PNC"),
     ]),
 ]
 
