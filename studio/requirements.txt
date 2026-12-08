@@ -1,0 +1,5 @@
+# Profile build (python studio/build.py). Pinned to the versions the plates were designed and verified with.
+fonttools==4.63.0
+brotli==1.2.1
+pillow==12.2.0
+segno==1.6.6
