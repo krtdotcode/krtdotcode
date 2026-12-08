@@ -32,8 +32,8 @@ python studio/build.py --readme          # plates → dist/, and refresh README.
 Open any `dist/*.svg` in a browser to check it. Commit and push to `main`: the workflow rebuilds and
 republishes within a minute or two (`raw.githubusercontent.com` caches images for ~5 minutes).
 
-If you change the order or names of plates or links in `content.py` / `readme.py`, run with `--readme` and commit
-the new `README.md` too — CI warns when it is out of date.
+`README.md` only lists the plate images and contact links. If a push changes what it lists (links in
+`content.py`, plates in `readme.py`), CI rewrites it and commits it to `main` for you; pull before your next edit.
 
 ## How it works
 
@@ -53,8 +53,9 @@ the new `README.md` too — CI warns when it is out of date.
 
 `.github/workflows/build.yml` runs on every push to `main` that touches `studio/`, daily at 00:15 Asia/Manila,
 and on demand (Actions → Build profile → Run workflow). It force-pushes a single fresh commit to `output`,
-so generated files never add commits to `main`. Scheduled runs also re-enable the workflow so GitHub doesn't
-pause it after 60 days of inactivity.
+so the daily rebuild never adds commits to `main` — the README's image URLs stay the same and the images behind
+them change. The only commit CI ever makes on `main` is a `README.md` refresh when `studio/` changes what it
+lists. Scheduled runs also re-enable the workflow so GitHub doesn't pause it after 60 days of inactivity.
 
 ## Avatar
 

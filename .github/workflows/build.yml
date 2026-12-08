@@ -1,7 +1,8 @@
 name: Build profile
 
 # Renders the README plates from studio/ and publishes them to the `output` branch.
-# main only holds source; the generated SVGs never create commits on main.
+# main only holds source; the generated SVGs never create commits on main (README.md is committed only when
+# studio/ changes what it lists).
 on:
   push:
     branches: [main]
@@ -44,10 +45,7 @@ jobs:
       - name: Build plates
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python studio/build.py --out dist --data "$RUNNER_TEMP/last-data.json"
-
-      - name: Check README.md
-        run: python studio/build.py --check-readme
+        run: python studio/build.py --out dist --data "$RUNNER_TEMP/last-data.json" --readme
 
       - name: Publish to output
         env:
@@ -60,6 +58,17 @@ jobs:
           git add -A
           git commit -q -m "Build ${GITHUB_SHA::7} · $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+
+      - name: Sync README.md on main
+        # README.md only lists the plate URLs and contact links, so it changes only when content.py's links or the
+        # plate list change — never on the daily rebuild. Runs after publishing, so the images it points to exist.
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- README.md; then echo "README.md is up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Update README.md from studio/" -- README.md
+          git push -q origin HEAD:main || echo "::warning::main moved during the build; the next run will sync README.md"
 
       - name: Keep the schedule alive
         # GitHub disables scheduled workflows after 60 days without repository activity; re-enabling resets that.

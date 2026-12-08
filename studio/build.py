@@ -3,10 +3,11 @@
     python studio/build.py                      # plates -> dist/ (live data)
     python studio/build.py --offline --data X   # render from a saved data.json, no network
     python studio/build.py --readme             # also rewrite README.md from studio/content.py
-    python studio/build.py --check-readme       # CI: warn if README.md is out of date
+    python studio/build.py --check-readme       # only report whether README.md is up to date
 
 Each plate is rendered for 3 widths (desktop 840 / medium 600 / compact 360) x 2 themes (light / dark).
-CI (.github/workflows/build.yml) runs this daily and force-pushes dist/ to the `output` branch.
+CI (.github/workflows/build.yml) runs this daily, force-pushes dist/ to the `output` branch, and commits
+README.md to main if it changed.
 """
 import argparse
 import datetime as dt
